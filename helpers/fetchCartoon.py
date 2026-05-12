@@ -42,17 +42,16 @@ def fetchCartoon(url):
             file.write(requests.get(img_url).content)
         print(f">> cartoon poster downloaded: {filename}")
 
-        sidebar = wait.until(EC.presence_of_element_located((By.XPATH, '//*[@id="sidebar_right3"]')))
-        episode_divs = sidebar.find_elements(By.CLASS_NAME, "cat-eps")
-        
-        for div in episode_divs:
+        episode_list = wait.until(EC.presence_of_element_located((By.ID, "episodeList")))
+        episode_anchors = episode_list.find_elements(By.CLASS_NAME, "dark-episode-item")
+
+        for anchor in episode_anchors:
             try:
-                link_element = div.find_element(By.TAG_NAME, "a")
-                href = link_element.get_attribute("href")
+                href = anchor.get_attribute("href")
                 if href:
                     episode_links.append(href)
             except:
-                print(">> warning: could not extract link from div")
+                print(">> warning: could not extract link from episode item")
 
         episode_links.reverse()
         return cartoon_name, cartoon_path, episode_links
